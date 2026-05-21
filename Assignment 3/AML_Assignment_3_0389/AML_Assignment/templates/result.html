@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Dataset Result</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+
+</head>
+
+<body>
+    <div class="container">
+
+
+        <h1>Dataset Uploaded Successfully</h1>
+
+        <h2>Dataset Information</h2>
+        <div class="cards-container">
+            <div class="card">
+                <h3>Dataset Stats</h3>
+                <p><strong>Rows:</strong> {{ rows }}</p>
+                <p><strong>Columns:</strong> {{ cols }}</p>
+            </div>
+
+        </div>
+
+        <h2>Dataset Preview</h2>
+
+        <div style="display: flex; justify-content: center; align-items: center;">
+            {{ table | safe }}
+        </div>
+
+        <div class="cards-container">
+            <div class="card">
+                <h3>Model Metrics</h3>
+                <p><strong>MSE:</strong> {{ mse }}</p>
+                <p><strong>R2 Score:</strong> {{ r2 }}</p>
+            </div>
+        </div>
+
+        <h3>Regression Graph</h3>
+        <div class="image-container">
+            <img src="{{ url_for('static', filename='plots/regression.png') }}" width="500">
+        </div>
+
+        <h2>KMeans Clustering</h2>
+        <div class="image-container">
+            <img src="{{ url_for('static', filename='plots/kmeans.png') }}" width="500">
+        </div>
+
+        <h2>DBSCAN Clustering</h2>
+        <div class="image-container">
+            <img style="margin-bottom: 90px;" src="{{ url_for('static', filename='plots/dbscan.png') }}" width="500">
+            
+        </div>
+        <div style="display: flex; justify-content: center; align-items: center;">
+            <a  href=" /">Upload Another File</a>
+        </div>
+
+
+    </div>
+
+</body>
+
+</html>

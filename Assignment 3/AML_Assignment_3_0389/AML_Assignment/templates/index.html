@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>AML Assignment 3</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h1>AML Assignment 3</h1>
+
+        <h2>Upload CSV File</h2>
+
+        <form action="/upload" method="POST" enctype="multipart/form-data">
+
+            <input type="file" name="file" required>
+
+            <br><br>
+
+            <button type="submit">Upload CSV</button>
+
+        </form>
+    </div>
+
+</body>
+
+</html>

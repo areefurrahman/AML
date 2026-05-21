@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Result</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="container">
+
+    <h2>Prediction Result</h2>
+
+    <h1 class="{{ 'yes' if result == 'Purchase' else 'no' }}">
+        {{ result }}
+    </h1>
+
+    <p>Model decision based on your input</p>
+
+    <img src="{{ url_for('static', filename='plot.png') }}" width="100%">
+
+    <br><br>
+
+    <a href="/">
+        <button>Try Again</button>
+    </a>
+
+</div>
+
+</body>
+</html>

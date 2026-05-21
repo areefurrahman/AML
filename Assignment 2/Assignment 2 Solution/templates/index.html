@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Purchase Prediction</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="container">
+    <h2>Purchase Prediction Tool</h2>
+
+    <form action="/predict" method="post">
+
+        <label>Age</label>
+        <input type="number" name="age" required>
+
+        <label>Gender</label>
+        <select name="gender">
+            <option>Male</option>
+            <option>Female</option>
+        </select>
+
+        <label>Device</label>
+        <select name="device">
+            <option>Mobile</option>
+            <option>Desktop</option>
+            <option>Tablet</option>
+        </select>
+
+        <label>Time on Site</label>
+        <input type="text" name="time_on_site" required>
+
+        <label>Pages Viewed</label>
+        <input type="number" name="pages_viewed" required>
+
+        <label>Previous Purchases</label>
+        <input type="number" name="previous_purchases" required>
+
+        <label>Cart Items</label>
+        <input type="number" name="cart_items" required>
+
+        <label>Discount Seen (0/1)</label>
+        <input type="number" name="discount_seen" required>
+
+        <button type="submit">Predict</button>
+
+    </form>
+</div>
+
+</body>
+</html>
