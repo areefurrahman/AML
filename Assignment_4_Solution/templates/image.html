@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Image Classification</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+    <div class="container">
+
+        <h1>Male / Female Image Classification</h1>
+
+        {% if error %}
+        <div class="card">
+            <p>{{ error }}</p>
+        </div>
+        {% endif %}
+
+        {% if not result %}
+        <form action="/image-classification" method="POST" enctype="multipart/form-data">
+            <input type="file" name="file" accept="image/*" required>
+            <br><br>
+            <button type="submit">Classify</button>
+        </form>
+        {% else %}
+
+        <div class="image-container">
+            <img src="{{ url_for('static', filename='uploads/' + image_filename) }}" width="300">
+        </div>
+
+        <div class="cards-container">
+            <div class="card">
+                <h3>Prediction: {{ label }} ({{ confidence }}%)</h3>
+                {% for class_name, pct in probs.items() %}
+                <p>{{ class_name }} - {{ pct }}%</p>
+                <div class="bar-track">
+                    <div class="bar-fill" style="width: {{ pct }}%;"></div>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+
+        <div style="display: flex; justify-content: center;">
+            <a href="/image-classification">Classify Another</a>
+        </div>
+        {% endif %}
+
+        <div style="display: flex; justify-content: center; margin-top: 20px;">
+            <a href="/">Back to Home</a>
+        </div>
+
+    </div>
+</body>
+
+</html>

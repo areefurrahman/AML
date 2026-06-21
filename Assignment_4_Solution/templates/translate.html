@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>English to Urdu Translation</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+    <div class="container">
+
+        <h1>English &rarr; Urdu Translation</h1>
+
+        {% if error %}
+        <div class="card">
+            <p>{{ error }}</p>
+        </div>
+        {% endif %}
+
+        {% if not result %}
+        <p>Upload a CSV file with a column named <strong>English</strong>.</p>
+        <form action="/translate" method="POST" enctype="multipart/form-data">
+            <input type="file" name="file" accept=".csv" required>
+            <br><br>
+            <button type="submit">Translate</button>
+        </form>
+        {% else %}
+
+        <div class="cards-container">
+            <div class="card">
+                <h3>Result Stats</h3>
+                <p><strong>Rows:</strong> {{ rows }}</p>
+                <p><strong>Columns:</strong> {{ cols }}</p>
+            </div>
+        </div>
+
+        <div style="display: flex; justify-content: center; align-items: center;">
+            {{ table | safe }}
+        </div>
+
+        <div style="display: flex; justify-content: center; margin-top: 20px;">
+            <a href="/translate">Translate Another File</a>
+        </div>
+        {% endif %}
+
+        <div style="display: flex; justify-content: center; margin-top: 20px;">
+            <a href="/">Back to Home</a>
+        </div>
+
+    </div>
+</body>
+
+</html>

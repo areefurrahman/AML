@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>AML Assignment 4</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h1>AML Assignment 4</h1>
+        <p>Pick a task below.</p>
+
+        <div class="cards-container">
+            <div class="card">
+                <h3>Image Classification</h3>
+                <p>Upload a photo and classify it as Male or Female using a CNN.</p>
+                <a href="/image-classification">Open</a>
+            </div>
+
+            <div class="card">
+                <h3>Voice Sentiment Analysis</h3>
+                <p>Upload a voice recording (.mp3). It gets transcribed to text, then analyzed for sentiment.</p>
+                <a href="/voice-sentiment">Open</a>
+            </div>
+
+            <div class="card">
+                <h3>English &rarr; Urdu Translation</h3>
+                <p>Upload a CSV with an "English" column and get Urdu translations.</p>
+                <a href="/translate">Open</a>
+            </div>
+        </div>
+
+    </div>
+
+</body>
+
+</html>

@@ -1,0 +1,9 @@
+flask
+pandas
+numpy
+tensorflow
+torch
+transformers
+sentencepiece
+SpeechRecognition
+pydub

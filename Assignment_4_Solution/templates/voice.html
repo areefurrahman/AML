@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Voice Sentiment Analysis</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+    <div class="container">
+
+        <h1>Voice Sentiment Analysis</h1>
+
+        {% if error %}
+        <div class="card">
+            <p>{{ error }}</p>
+        </div>
+        {% endif %}
+
+        {% if not result %}
+        <form action="/voice-sentiment" method="POST" enctype="multipart/form-data">
+            <input type="file" name="file" accept=".mp3,audio/mpeg" required>
+            <br><br>
+            <button type="submit">Analyze</button>
+        </form>
+        {% else %}
+
+        <div class="cards-container">
+            <div class="card">
+                <h3>Transcribed Text</h3>
+                <p>{{ text }}</p>
+            </div>
+
+            <div class="card">
+                <h3>Sentiment: {{ label }}</h3>
+                <div class="bar-track">
+                    <div class="bar-fill {{ 'positive' if label == 'POSITIVE' else 'negative' }}"
+                        style="width: {{ score }}%;"></div>
+                </div>
+                <p>{{ score }}% confidence</p>
+            </div>
+        </div>
+
+        <div style="display: flex; justify-content: center;">
+            <a href="/voice-sentiment">Analyze Another</a>
+        </div>
+        {% endif %}
+
+        <div style="display: flex; justify-content: center; margin-top: 20px;">
+            <a href="/">Back to Home</a>
+        </div>
+
+    </div>
+</body>
+
+</html>
